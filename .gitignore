@@ -1,0 +1,5 @@
+node_modules/
+.env
+.emv
+.env.example
+.DS_Store

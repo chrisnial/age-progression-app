@@ -1,0 +1,18 @@
+# Render blueprint for the Future Self app (runs server.js — no function timeout).
+# Place this at the root of the repo you connect to Render.
+
+services:
+  - type: web
+    name: future-self
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: GEMINI_API_KEY
+        sync: false              # set this secret in the Render dashboard
+      - key: IMAGE_MODEL
+        value: gemini-2.5-flash-image
+      # On Render there is no request timeout, so you can switch to the
+      # higher-quality model if your Gemini quota allows:
+      # value: gemini-3-pro-image-preview

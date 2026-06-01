@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Future Self — see yourself in 5, 10, 15, 20 years</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    /* FINN Partners brand: Montserrat, black primary, gold accent (#EDA900),
+       with the secondary palette used across the result cards. */
+    :root {
+      --bg: #ffffff;
+      --surface: #ffffff;
+      --ink: #000000;
+      --muted: #5f5853;
+      --gold: #EDA900;
+      --line: #e4e0db;
+      --taupe: #7A6E66;
+      /* secondary palette for the four result cards */
+      --c1: #851925;
+      --c2: #7A65A1;
+      --c3: #518DB2;
+      --c4: #437E72;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Montserrat", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap { max-width: 1000px; margin: 0 auto; padding: 40px 20px 80px; }
+
+    .brandbar {
+      display: flex; align-items: center; gap: 14px;
+      padding-bottom: 22px; margin-bottom: 34px; border-bottom: 3px solid var(--ink);
+    }
+    .brandbar .logo { font-weight: 800; font-size: 1.15rem; letter-spacing: -0.01em; color: var(--ink); }
+    .brandbar .logo b { color: var(--gold); }
+    .brandbar .tag { font-size: 0.78rem; color: var(--muted); font-weight: 500; margin-left: auto; text-transform: uppercase; letter-spacing: 0.08em; }
+
+    header h1 { font-size: 2.3rem; font-weight: 800; margin: 0 0 10px; letter-spacing: -0.025em; line-height: 1.1; }
+    header p { color: var(--muted); margin: 0 0 30px; max-width: 620px; line-height: 1.6; font-weight: 400; }
+    .accent { color: var(--gold); }
+
+    .panel {
+      background: var(--surface); border: 1px solid var(--line); border-radius: 6px;
+      padding: 26px; margin-bottom: 26px; box-shadow: 0 2px 14px rgba(0,0,0,0.04);
+    }
+    .row { display: flex; gap: 20px; flex-wrap: wrap; align-items: flex-end; }
+    .field { flex: 1; min-width: 220px; }
+    label { display: block; font-size: 0.8rem; color: var(--muted); margin-bottom: 8px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; }
+
+    .drop {
+      border: 1.5px dashed var(--line); border-radius: 6px; padding: 22px;
+      text-align: center; cursor: pointer; transition: border-color .2s, background .2s;
+      color: var(--muted); font-weight: 500;
+    }
+    .drop:hover { border-color: var(--gold); background: #fffaf0; }
+    .drop img { max-height: 160px; border-radius: 4px; margin-top: 6px; }
+    input[type="number"] {
+      width: 100%; padding: 13px 14px; border-radius: 6px; border: 1px solid var(--line);
+      background: #fff; color: var(--ink); font-size: 1rem; font-family: inherit;
+    }
+    input[type="number"]:focus { outline: none; border-color: var(--gold); box-shadow: 0 0 0 3px rgba(237,169,0,0.15); }
+    button {
+      background: var(--ink); color: #fff;
+      border: 0; padding: 14px 28px; border-radius: 6px; font-size: 0.95rem; font-weight: 700;
+      font-family: inherit; cursor: pointer; transition: background .15s, transform .05s;
+      text-transform: uppercase; letter-spacing: 0.04em;
+    }
+    button:hover { background: var(--gold); color: var(--ink); }
+    button:disabled { background: #cfc9c2; color: #fff; cursor: not-allowed; }
+
+    .consent { font-size: 0.8rem; color: var(--muted); margin-top: 18px; line-height: 1.55; }
+    .consent input { margin-right: 8px; accent-color: var(--gold); }
+
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 18px; }
+    .result {
+      background: var(--surface); border: 1px solid var(--line); border-radius: 6px; overflow: hidden;
+      display: flex; flex-direction: column; border-top: 4px solid var(--taupe);
+    }
+    .result:nth-child(4n+1) { border-top-color: var(--c1); }
+    .result:nth-child(4n+2) { border-top-color: var(--c2); }
+    .result:nth-child(4n+3) { border-top-color: var(--c3); }
+    .result:nth-child(4n+4) { border-top-color: var(--c4); }
+    .result .imgbox { aspect-ratio: 1; background: #f4f2ef; display: flex; align-items: center; justify-content: center; }
+    .result img { width: 100%; height: 100%; object-fit: cover; }
+    .result .body { padding: 15px 16px 18px; }
+    .result h3 { margin: 0 0 6px; font-size: 1.02rem; font-weight: 700; }
+    .result .yrs { color: var(--gold); font-weight: 700; }
+    .result p { margin: 0; color: var(--muted); font-size: 0.9rem; line-height: 1.55; }
+
+    .status { text-align: center; color: var(--muted); padding: 20px; font-weight: 500; }
+    .spinner {
+      width: 34px; height: 34px; border: 3px solid var(--line); border-top-color: var(--gold);
+      border-radius: 50%; animation: spin 0.9s linear infinite; margin: 0 auto 12px;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .error { color: var(--c1); background: #fbeef0; border: 1px solid #f0cdd2; padding: 14px; border-radius: 6px; font-weight: 500; }
+    .skeleton { background: linear-gradient(100deg, #f4f2ef 30%, #e9e6e1 50%, #f4f2ef 70%);
+      background-size: 200% 100%; animation: shimmer 1.4s infinite; }
+    @keyframes shimmer { to { background-position: -200% 0; } }
+    footer { color: var(--muted); font-size: 0.78rem; text-align: center; margin-top: 44px; line-height: 1.6; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="brandbar">
+      <span class="logo">FINN<b>.</b> Partners</span>
+      <span class="tag">Future Self · Prototype</span>
+    </div>
+    <header>
+      <h1>Meet your <span class="accent">future self</span></h1>
+      <p>Upload a photo and your age, and see a glimpse of yourself in 5, 10, 15 and 20 years —
+         with a few words on what life might hold at each stage.</p>
+    </header>
+
+    <div class="panel">
+      <div class="row">
+        <div class="field">
+          <label>Your photo</label>
+          <div class="drop" id="drop">
+            <span id="dropText">Click to choose a clear, front-facing photo</span>
+            <div><img id="preview" alt="" hidden /></div>
+          </div>
+          <input type="file" id="file" accept="image/*" hidden />
+        </div>
+        <div class="field" style="max-width: 200px;">
+          <label>Your age now</label>
+          <input type="number" id="age" min="1" max="110" placeholder="e.g. 34" />
+        </div>
+        <div>
+          <button id="go" disabled>See my future</button>
+        </div>
+      </div>
+
+      <div class="consent">
+        <label style="color: var(--muted);">
+          <input type="checkbox" id="consent" />
+          I'm uploading a photo of myself (or have the person's consent). I understand this is an
+          AI-generated illustration, not a prediction. Photos are processed for this request only and not stored.
+        </label>
+      </div>
+    </div>
+
+    <div id="output"></div>
+
+    <footer>
+      Prototype · Images generated by Google Gemini (Nano Banana). Results are imaginative, not factual forecasts.<br />
+      For a public version you'd add proper consent logging, data-deletion guarantees and rate limiting.
+    </footer>
+  </div>
+
+  <script>
+    const fileInput = document.getElementById("file");
+    const drop = document.getElementById("drop");
+    const preview = document.getElementById("preview");
+    const dropText = document.getElementById("dropText");
+    const ageInput = document.getElementById("age");
+    const consent = document.getElementById("consent");
+    const go = document.getElementById("go");
+    const output = document.getElementById("output");
+
+    let photoDataUrl = null;
+
+    drop.addEventListener("click", () => fileInput.click());
+    fileInput.addEventListener("change", () => {
+      const f = fileInput.files[0];
+      if (!f) return;
+      dropText.textContent = "Preparing " + f.name + "…";
+      // Downscale in-browser so large phone photos don't bloat the request
+      // (faster, cheaper, and avoids body-size errors).
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        const img = new Image();
+        img.onload = () => {
+          const MAX = 1024;
+          let { width, height } = img;
+          if (width > MAX || height > MAX) {
+            const scale = MAX / Math.max(width, height);
+            width = Math.round(width * scale);
+            height = Math.round(height * scale);
+          }
+          const canvas = document.createElement("canvas");
+          canvas.width = width;
+          canvas.height = height;
+          canvas.getContext("2d").drawImage(img, 0, 0, width, height);
+          photoDataUrl = canvas.toDataURL("image/jpeg", 0.9);
+          preview.src = photoDataUrl;
+          preview.hidden = false;
+          dropText.textContent = f.name;
+          refresh();
+        };
+        img.onerror = () => { dropText.textContent = "Couldn't read that image — try another."; };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(f);
+    });
+
+    [ageInput, consent].forEach((el) => el.addEventListener("input", refresh));
+    function refresh() {
+      go.disabled = !(photoDataUrl && ageInput.value && consent.checked);
+    }
+
+    go.addEventListener("click", async () => {
+      go.disabled = true;
+      const intervals = [5, 10, 15, 20];
+      const currentAge = parseInt(ageInput.value, 10);
+
+      // Loading skeletons.
+      output.innerHTML =
+        '<div class="status"><div class="spinner"></div>Imagining your future selves… this can take 20–40 seconds.</div>' +
+        '<div class="grid">' +
+        intervals.map((y) =>
+          `<div class="result"><div class="imgbox skeleton"></div>` +
+          `<div class="body"><h3><span class="yrs">+${y} years</span> · age ${currentAge + y}</h3>` +
+          `<p class="skeleton" style="height:48px;border-radius:6px;"></p></div></div>`
+        ).join("") +
+        "</div>";
+
+      try {
+        const res = await fetch("/api/age", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ photo: photoDataUrl, age: currentAge }),
+        });
+        // Read as text first so an HTML error page doesn't crash JSON parsing.
+        const raw = await res.text();
+        let data;
+        try {
+          data = JSON.parse(raw);
+        } catch {
+          throw new Error(
+            res.status === 413
+              ? "That photo was too large. Try a smaller image."
+              : `Server returned an unexpected response (HTTP ${res.status}). Is the server running?`
+          );
+        }
+        if (!res.ok) throw new Error(data.error || "Request failed.");
+
+        output.innerHTML =
+          '<div class="grid">' +
+          data.results.map((r) =>
+            `<div class="result">` +
+            `<div class="imgbox"><img src="${r.imageUrl}" alt="You at age ${r.futureAge}" /></div>` +
+            `<div class="body"><h3><span class="yrs">+${r.years} years</span> · age ${r.futureAge}</h3>` +
+            `<p>${r.vignette}</p></div></div>`
+          ).join("") +
+          "</div>";
+      } catch (err) {
+        output.innerHTML = `<div class="error">${err.message}</div>`;
+      } finally {
+        refresh();
+      }
+    });
+  </script>
+</body>
+</html>

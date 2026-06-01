@@ -1,0 +1,11 @@
+# Netlify configuration for the Future Self prototype.
+
+[build]
+  publish = "public"               # static front end lives here
+  functions = "netlify/functions"  # serverless backend lives here
+
+# Let the front end keep calling /api/age unchanged.
+[[redirects]]
+  from = "/api/age"
+  to = "/.netlify/functions/age"
+  status = 200
